@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { RoundedBox, useCursor } from '@react-three/drei'
 import type { ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import { LAYOUT } from '../../store'
+import { LAYOUT } from '../layout'
 import { MAP_SIZE, ROUTE, cityMap } from '../textures'
 
 const PW = 1.28

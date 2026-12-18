@@ -1,5 +1,5 @@
-import { Suspense, useEffect } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useRef } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import * as THREE from 'three'
 import { CameraRig } from './CameraRig'
@@ -32,6 +32,34 @@ function Invalidator() {
     addEventListener('scene:invalidate', on)
     return () => removeEventListener('scene:invalidate', on)
   }, [invalidate])
+  return null
+}
+
+const loadImg = (src: string) =>
+  new Promise<void>((res) => {
+    const i = new Image()
+    i.onload = i.onerror = () => res()
+    i.src = src
+  })
+// Şəkillər səhnə faylı yüklənən kimi gəlməyə başlayır
+const images = Promise.all([loadImg('/img/melahir.webp'), loadImg('/img/elustu-1.jpg')])
+
+/** Şəkillər gəlib bir neçə kadr çəkiləndən sonra HTML-ə "hazıram" deyir. */
+function Ready() {
+  const invalidate = useThree((s) => s.invalidate)
+  const frames = useRef(-1)
+  useEffect(() => {
+    images.then(() => {
+      frames.current = 0
+      invalidate()
+    })
+  }, [invalidate])
+  useFrame(() => {
+    if (frames.current < 0) return
+    frames.current++
+    if (frames.current === 3) dispatchEvent(new Event('scene:ready'))
+    else if (frames.current < 3) invalidate()
+  })
   return null
 }
 
@@ -76,6 +104,7 @@ export default function Scene(s: SceneState) {
 
       <CameraRig />
       <Invalidator />
+      <Ready />
       <Suspense fallback={null}>
         <Room />
         <Photo />

@@ -1,7 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { STOPS, laptopFocus, scroll } from '../store'
+import { scroll } from '../store'
+import { STOPS, laptopFocus } from './layout'
 
 const damp = (a: number, b: number, lambda: number, dt: number) => a + (b - a) * (1 - Math.exp(-lambda * dt))
 const ease = (t: number) => t * t * (3 - 2 * t)

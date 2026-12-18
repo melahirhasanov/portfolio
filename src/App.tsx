@@ -1,9 +1,7 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { scroll } from './store'
 import { ElustuDialog } from './ui/ElustuDialog'
 import { PIN_TARGET } from './three/objects/pins'
-
-const Scene = lazy(() => import('./three/Scene'))
 
 function hasWebGL() {
   try {
@@ -13,6 +11,13 @@ function hasWebGL() {
     return false
   }
 }
+
+// Səhnə faylı səhifə açılan kimi, mətnlə paralel yüklənməyə başlayır
+const WEBGL = hasWebGL()
+const scenePromise = WEBGL ? import('./three/Scene') : null
+const Scene = lazy(() => scenePromise!)
+// Kətan üzərindəki yazılar üçün şrifti gözlə, amma yarım saniyədən çox yox
+const fontsOrTimeout = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 500))])
 
 /* ---------- hesablayıcı ---------- */
 type Calc = { display: string; acc: number | null; op: string | null; fresh: boolean }
@@ -50,8 +55,9 @@ function calcReduce(s: Calc, k: string): Calc {
 const KEYMAP: Record<string, string> = { '+': '+', '-': '−', '*': '×', '/': '÷', Enter: '=', '=': '=', Backspace: '⌫', Delete: 'C', c: 'C', C: 'C', '.': '.', ',': '.' }
 
 export default function App() {
-  const webgl = useMemo(hasWebGL, [])
+  const webgl = WEBGL
   const [fontsReady, setFontsReady] = useState(false)
+  const [sceneReady, setSceneReady] = useState(false)
   const [active, setActive] = useState(0)
   const [dialog, setDialog] = useState(false)
   const [vanT, setVanT] = useState(0.12)
@@ -63,7 +69,18 @@ export default function App() {
   const sections = useRef<HTMLElement[]>([])
 
   useEffect(() => {
-    document.fonts.ready.then(() => setFontsReady(true))
+    fontsOrTimeout.then(() => setFontsReady(true))
+    const onReady = () => {
+      if (!performance.getEntriesByName('scene-ready').length) performance.mark('scene-ready')
+      setSceneReady(true)
+    }
+    addEventListener('scene:ready', onReady)
+    // nəsə ilişsə belə, səhnə 10 saniyədən sonra göstərilir
+    const t = setTimeout(onReady, 10000)
+    return () => {
+      removeEventListener('scene:ready', onReady)
+      clearTimeout(t)
+    }
   }, [])
 
   // sürüşdürmə → kamera mövqeyi
@@ -162,7 +179,14 @@ export default function App() {
         </nav>
       </header>
 
-      <div className={`stage ${webgl ? '' : 'no-webgl'}`} aria-hidden>
+      <div className={`stage ${webgl ? '' : 'no-webgl'} ${sceneReady ? 'ready' : ''}`} aria-hidden>
+        {/* 3D səhnə hazır olana qədər onun hazır şəkli görünür */}
+        {webgl && (
+          <picture className="poster">
+            <source media="(max-aspect-ratio: 9/10)" srcSet="/img/poster-tall.jpg" />
+            <img src="/img/poster-wide.jpg" alt="" decoding="async" fetchPriority="high" />
+          </picture>
+        )}
         {webgl && fontsReady && (
           <Suspense fallback={null}>
             <Scene

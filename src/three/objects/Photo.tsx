@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { LAYOUT } from '../../store'
+import { LAYOUT } from '../layout'
 import { photoPrint } from '../textures'
 
 /** Alət lövhəsinə sancılmış çap fotosu. Kursor yaxınlaşanda azca tərpənir. */

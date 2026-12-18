@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { RoundedBox, useCursor } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { LAYOUT } from '../../store'
+import { LAYOUT } from '../layout'
 
 /** Ekranında Əlüstü açıq olan noutbuk. Klikləyəndə Əlüstü açılır. */
 export function Laptop({ onOpen }: { onOpen: () => void }) {
