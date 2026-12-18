@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Əlüstü iframe-ə icazə verəndə "true" et (README-yə bax)
+  VITE_ELUSTU_EMBED = "false"
+
+# Vite fayl adlarında hash var, ona görə uzun müddət keşlənə bilər
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
