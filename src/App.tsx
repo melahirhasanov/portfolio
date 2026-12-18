@@ -186,11 +186,22 @@ export default function App() {
       <main id="main">
         <section id="top" ref={reg(0)} className="stop hero">
           <div className="copy">
-            <p className="meta">Full-stack developer</p>
+            <p className="meta">Full-stack developer · 1 ildən artıq kommersiya təcrübəsi</p>
             <h1>
               Mən Məlahir.
-              <span>Sayt və sistem qururam, sonra onları sındırmağa çalışıram.</span>
+              <span>İdeyanı işləyən məhsula çevirirəm: React ilə interfeysini, Node.js ilə arxasındakı sistemi qururam.</span>
             </h1>
+            <ul className="facts">
+              <li>
+                <b>4</b> şirkət və startap
+              </li>
+              <li>
+                <b>ERP</b>, mühasibat, usta platforması
+              </li>
+              <li>
+                <b>Team Lead</b> təcrübəsi
+              </li>
+            </ul>
             <div className="actions">
               <a className="btn" href="#elustu">
                 Əlüstünü sına
@@ -208,9 +219,10 @@ export default function App() {
 
         <section id="elustu" ref={reg(1)} className="stop">
           <div className="copy">
-            <p className="meta">Əsas layihə · Frontend və backend</p>
+            <p className="meta">Öz məhsulum · Full-stack</p>
             <h2>Əlüstü</h2>
-            <p>Bakıda yaxınlıqdakı ustanı tapırsan, rəyləri müqayisə edirsən, gəlişini xəritədə izləyirsən. Frontend və backend hissəsini özüm yazmışam.</p>
+            <p>Kombi xarab olanda usta tapmaq çox vaxt tanışlara zəng etməklə bitir. Əlüstüdə problemi yazırsan, yaxınlıqdakı ustaları reytinqi və real yol məsafəsi ilə görürsən, sifariş verib gəlişini xəritədə canlı izləyirsən.</p>
+            <p>İnterfeysi, API-ni və canlı izləməni özüm yazmışam: ideyadan buraxılışa qədər.</p>
             <label className="slider">
               <span>Ustanın yolu</span>
               <input type="range" min={0} max={100} value={Math.round(vanT * 100)} onChange={(e) => setVanT(Number(e.target.value) / 100)} />
@@ -232,7 +244,8 @@ export default function App() {
           <div className="copy">
             <p className="meta">Front-End Developer · Mart 2026 – hazırda</p>
             <h2>CES Company</h2>
-            <p>Tikinti şirkəti üçün ERP sisteminin front-end hissəsini sıfırdan qururam. Mürəkkəb backend ilə inteqrasiyanı və sistemin təhlükəsizlik testlərini də aparıram.</p>
+            <p>Tikinti şirkəti üçün genişmiqyaslı ERP sisteminin front-end hissəsini sıfırdan qururam: hazır dizayndan işləyən interfeysə, oradan da mürəkkəb backend ilə tam inteqrasiyaya qədər.</p>
+            <p>Sistemin çox istifadəçisi var, ona görə kritik boşluqları tapıb bağlamaq da mənim işimdir.</p>
           </div>
         </section>
 
@@ -240,7 +253,8 @@ export default function App() {
           <div className="copy">
             <p className="meta">Front-End Team Lead · Noyabr 2025 – Mart 2026</p>
             <h2>4 SIM Company</h2>
-            <p>Front-end komandasına rəhbərlik etdim: sistemin strukturunu qurduq, yeni üzvləri işə alışdırdım, dizayn, backend və DevOps komandaları ilə işi uzlaşdırdım.</p>
+            <p>Front-end komandasına rəhbərlik etdim. Sistemin strukturunu qurdum, layihədə çıxan problemləri vaxtında həll etdim, yeni gələnləri qısa müddətdə işə alışdırdım.</p>
+            <p>Dizayn, backend və DevOps komandaları arasında körpü oldum ki, hər kəs eyni məhsulu qursun.</p>
             <div className="actions">
               <button className="btn ghost" onClick={() => setSims((s) => (s.every(Boolean) ? [false, false, false, false] : [true, true, true, true]))}>
                 {sims.every(Boolean) ? 'Kartları çıxar' : 'Kartları tax'}
@@ -254,7 +268,8 @@ export default function App() {
           <div className="copy">
             <p className="meta">Backend Developer · Oktyabr 2025 – Aprel 2026 · Node.js</p>
             <h2>Nummix</h2>
-            <p>Mühasibat startapında yeddi ay backend yazdım. Proqramın arxitekturasını qurmaqda iştirak etdim, əsas funksiyaları tamamladım, front-end ilə inteqrasiyaya kömək etdim.</p>
+            <p>Mühasibat proqramını sıfırdan quran startapda yeddi ay backend developer oldum. Arxitekturanın qurulmasında iştirak etdim və Node.js ilə əsas funksionallığı tamamladım.</p>
+            <p>Front-end komandası ilə yanaşı işlədim ki, API ekrana rahat oturub işləsin.</p>
             <p className="note">
               Hesablayıcı işləyir: düymələrə bas və ya klaviaturadan yaz. <output aria-live="polite">{calc.display}</output>
             </p>
@@ -265,7 +280,8 @@ export default function App() {
           <div className="copy">
             <p className="meta">Full-stack · Aprel – May 2025</p>
             <h2>PetHaven</h2>
-            <p>Tətbiqi qısa müddətdə başdan sona özüm qurdum. Gəncədə keçirilən Greentech-2 yarışmasında startapımızı bu tətbiqlə təmsil etdik.</p>
+            <p>Startap ideyasını bir gecədə işləyən veb tətbiqə çevirdim: dizayndan serverə qədər hər şeyi özüm qurdum.</p>
+            <p>Gəncədə keçirilən Greentech-2 yarışmasında komandamızı bu tətbiqlə təmsil etdik.</p>
             <div className="actions">
               <a className="btn ghost" href="https://pethavenaz.netlify.app" target="_blank" rel="noopener noreferrer">
                 pethavenaz.netlify.app ↗
@@ -281,7 +297,8 @@ export default function App() {
           <div className="copy">
             <p className="meta">Sərbəst sifariş</p>
             <h2>İlahiyyat</h2>
-            <p>Məscid üçün sayt: gündəlik azan vaxtları, adminə mesaj göndərmək və məscidin qalereyası.</p>
+            <p>Real müştəri üçün sifariş: məscidin gündəlik azan vaxtları, ziyarətçinin adminə yazması və qalereya bir saytda.</p>
+            <p>Azan vaxtlarını admin paneldən özləri gündəlik yeniləyirlər, proqramçıya ehtiyac qalmır.</p>
             <div className="actions">
               <a className="btn ghost" href="https://ilahiyyat.netlify.app" target="_blank" rel="noopener noreferrer">
                 ilahiyyat.netlify.app ↗
@@ -293,8 +310,9 @@ export default function App() {
         <section ref={reg(7)} className="stop">
           <div className="copy">
             <p className="meta">İnformasiya təhlükəsizliyi · AMİU, 2022 – 2026</p>
-            <h2>Təhlükəsizlik</h2>
-            <p>Universitetdə informasiya təhlükəsizliyi oxudum, Cyber-Time-da beş aylıq bootcamp keçdim. Yazdığım sistemlərdə zəiflikləri Burp Suite ilə özüm axtarıram.</p>
+            <h2>Təhlükəsiz kod</h2>
+            <p>İnformasiya təhlükəsizliyi üzrə bakalavram və Cyber-Time-da beş aylıq bootcamp keçmişəm. Ona görə təhlükəsizliyi sonraya saxlamıram.</p>
+            <p>Yazdığım sistemi buraxılışdan əvvəl Burp Suite ilə özüm yoxlayıram ki, boşluğu istifadəçi yox, mən tapım.</p>
             <p className="note">Kilidi aç: hər pinin sarı ilə boz hissəsinin sərhədini qırmızı xəttə gətir.</p>
             <div className="pins" role="group" aria-label="Kilidin pinləri">
               {pins.map((p, i) => (
@@ -311,8 +329,9 @@ export default function App() {
 
         <section id="elaqe" ref={reg(8)} className="stop contact">
           <div className="copy">
-            <h2>Bir işin var? Yaz.</h2>
-            <p>Layihə, iş təklifi və ya sadəcə sual üçün.</p>
+            <h2>Növbəti məhsulu birlikdə quraq.</h2>
+            <p>Full-stack və ya front-end vakansiya, sərbəst sifariş, yaxud startap ideyası: e-poçtla yazın.</p>
+            <p className="stack">React · TypeScript · Redux Toolkit · Node.js · Express · MongoDB · SQL · Tailwind · Burp Suite</p>
             <div className="actions">
               <a className="btn" href="mailto:mlaherohsnv@gmail.com">
                 mlaherohsnv@gmail.com

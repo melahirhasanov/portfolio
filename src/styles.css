@@ -158,7 +158,10 @@ h1 span {
   letter-spacing: -0.015em;
   font-weight: 400;
   color: var(--ink-2);
-  max-width: 22ch;
+  max-width: 30ch;
+}
+.hero .copy {
+  width: min(540px, 44vw);
 }
 h2 {
   font-size: clamp(42px, 5vw, 76px);
@@ -180,6 +183,24 @@ h2 {
   padding: 1px 8px;
   border-radius: 4px;
   margin-left: 6px;
+}
+
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.facts b {
+  color: var(--ink);
+}
+.stack {
+  font-size: 15px;
+  color: var(--ink-2);
 }
 
 .actions {
@@ -461,7 +482,10 @@ kbd {
   }
   h1 span {
     margin-top: 14px;
-    font-size: 20px;
+    font-size: 19px;
+  }
+  .facts {
+    display: none;
   }
   h2 {
     font-size: 40px;
